@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Inbox – Valentine</title>
+<style>
+ body {
+   margin: 0;
+   font-family: Roboto, Arial, sans-serif;
+   background: #f1f3f4;
+   overflow: hidden;
+ }
+ /* Gmail header */
+ .header {
+   background: white;
+   padding: 12px 20px;
+   border-bottom: 1px solid #ddd;
+   font-size: 18px;
+   font-weight: 500;
+ }
+ /* Email container */
+ .mail {
+   background: white;
+   max-width: 800px;
+   margin: 30px auto;
+   border-radius: 8px;
+   padding: 24px;
+   box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+   position: relative;
+   z-index: 1;
+ }
+ .subject {
+   font-size: 22px;
+   font-weight: 500;
+   margin-bottom: 12px;
+ }
+ .from {
+   color: #5f6368;
+   margin-bottom: 20px;
+ }
+ a {
+   color: #1a73e8;
+   text-decoration: none;
+   font-weight: 500;
+ }
+ /* Valentine section */
+ .valentine {
+   display: none;
+   text-align: center;
+   margin-top: 40px;
+ }
+ .valentine h1 {
+   font-size: 32px;
+   margin-bottom: 30px;
+ }
+ .buttons {
+   position: relative;
+   height: 120px;
+ }
+ button {
+   font-size: 16px;
+   padding: 10px 28px;
+   border-radius: 6px;
+   border: none;
+   cursor: pointer;
+ }
+ #yes {
+   background: #ea4335;
+   color: white;
+ }
+ #no {
+   background: #e0e0e0;
+   position: absolute;
+ }
+ /* Hearts */
+ .heart {
+   position: fixed;
+   font-size: 24px;
+   animation: floatUp 3s linear forwards;
+ }
+ @keyframes floatUp {
+   from {
+     transform: translateY(0) scale(1);
+     opacity: 1;
+   }
+   to {
+     transform: translateY(-300px) scale(1.5);
+     opacity: 0;
+   }
+ }
+ /* Confetti */
+ .confetti {
+   position: fixed;
+   width: 8px;
+   height: 8px;
+   background: red;
+   animation: confettiFall 3s linear forwards;
+ }
+ @keyframes confettiFall {
+   from {
+     transform: translateY(0) rotate(0);
+     opacity: 1;
+   }
+   to {
+     transform: translateY(600px) rotate(720deg);
+     opacity: 0;
+   }
+ }
+</style>
+</head>
+<body>
+<div class="header">📧 Inbox</div>
+<div class="mail" id="emailView">
+<div class="subject">Ready for Valentines 💛</div>
+<div class="from">Someone special &lt;love@gmail.com&gt;</div>
+<p>Hi Leena,</p>
+<p>I made something special just for you.</p>
+<p>
+   👉 <a href="#" onclick="openValentine()">Open your Valentine 💕</a>
+</p>
+<p>P.S. I promise, this is not a scam 😄</p>
+<p>Yours lovingly,<br>
+ Someone who smiles thinking of you ❤️</p>
+<div class="valentine" id="valentineBox">
+<h1>Leena,<br>will you be my Valentine? ❤️</h1>
+<div class="buttons">
+<button id="yes" onclick="yesClicked()">YES</button>
+<button id="no" onmouseover="teleportNo()">NO</button>
+</div>
+</div>
+</div>
+<script>
+ function openValentine() {
+   document.getElementById("valentineBox").style.display = "block";
+ }
+ // NO button teleports anywhere
+ function teleportNo() {
+   const noBtn = document.getElementById("no");
+   const maxX = window.innerWidth - noBtn.offsetWidth;
+   const maxY = window.innerHeight - noBtn.offsetHeight;
+   const x = Math.random() * maxX;
+   const y = Math.random() * maxY;
+   noBtn.style.position = "fixed";
+   noBtn.style.left = x + "px";
+   noBtn.style.top = y + "px";
+ }
+ // YES click → confetti + hearts
+ function yesClicked() {
+   for (let i = 0; i < 40; i++) {
+     createConfetti();
+     createHeart();
+   }
+   document.getElementById("emailView").innerHTML = `
+<div style="text-align:center; padding:60px">
+<h1>Yayyy 💖</h1>
+<h2>You just made my day 😍</h2>
+</div>
+   `;
+ }
+ function createHeart() {
+   const heart = document.createElement("div");
+   heart.className = "heart";
+   heart.innerHTML = "❤️";
+   heart.style.left = Math.random() * window.innerWidth + "px";
+   heart.style.bottom = "0px";
+   document.body.appendChild(heart);
+   setTimeout(() => heart.remove(), 3000);
+ }
+ function createConfetti() {
+   const confetti = document.createElement("div");
+   confetti.className = "confetti";
+   confetti.style.left = Math.random() * window.innerWidth + "px";
+   confetti.style.top = "0px";
+   confetti.style.background = `hsl(${Math.random()*360}, 80%, 60%)`;
+   document.body.appendChild(confetti);
+   setTimeout(() => confetti.remove(), 3000);
+ }
+</script>
+</body>
+</html>
